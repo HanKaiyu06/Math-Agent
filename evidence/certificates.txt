@@ -1,0 +1,7 @@
+127.0.0.1 ephemeral TCP / actual Lean / offline
+Prefix checked 6 export + fresh lean 0 axiom reports match
+Gap checked 6 export + fresh lean 0 axiom reports match
+Union checked 20 export + fresh lean 0 axiom reports match
+Identity checked 1 export + fresh lean 0 axiom reports match
+Counterexample checked 1 export + fresh lean 0 axiom reports match
+Samples checked 2 export + fresh lean 0 axiom reports match

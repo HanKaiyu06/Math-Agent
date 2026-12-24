@@ -1,0 +1,1337 @@
+{
+  "scope": "6 handcrafted development queries, not independent validation. Fixed human history for gap and combined. Both_auto uses titles only on the history side.",
+  "summary": {
+    "raw": {
+      "top1": 0,
+      "top3": 4
+    },
+    "gap": {
+      "top1": 3,
+      "top3": 4
+    },
+    "combined": {
+      "top1": 3,
+      "top3": 4
+    },
+    "both_auto": {
+      "top1": 3,
+      "top3": 4
+    }
+  },
+  "history": {
+    "A": {
+      "native": {
+        "problem": "三个整数的素因子并集相同，是否能认定三个位置分别具有相同的素因子集合？"
+      },
+      "frame": "uniform",
+      "name": "量词与一致控制",
+      "source": "auto",
+      "status": "仅类比",
+      "abstract": "已知对每个 x 可选一个见证 c(x)，目标是所有 x 共用同一见证。",
+      "gap": "已有的见证依赖具体对象。缺少控制这种依赖、获得统一见证的依据。",
+      "next_check": "明确见证的依赖关系。若性质对界单调，检查各实例所需界的上确界是否有限。",
+      "views": [
+        {
+          "id": "uniform",
+          "field": "逻辑",
+          "status": "Analogy",
+          "requires": "目标是找一个统一见证 c，使所有 x 满足 P(x,c)",
+          "declared": false,
+          "rule": "∃c ∀x P(x,c) 蕴含 ∀x ∃c P(x,c)。反向需要额外依据。",
+          "relation_if_applicable": "Necessary",
+          "verified": false
+        },
+        {
+          "id": "compact",
+          "field": "拓扑",
+          "status": "Analogy",
+          "requires": "定义域紧，目标是把局部上界推广为全局上界",
+          "declared": false,
+          "rule": "若每点有开邻域及其上的有限上界，取有限子覆盖，再取最大上界即可。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        },
+        {
+          "id": "banach",
+          "field": "泛函分析",
+          "status": "Analogy",
+          "requires": "从 Banach 空间到固定赋范空间的一族有界线性算子，目标是算子范数一致有界",
+          "declared": false,
+          "rule": "若对每个 x 都有 sup_T ‖Tx‖<∞，则 sup_T ‖T‖<∞。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        }
+      ],
+      "ranking": [
+        {
+          "frame": "uniform",
+          "cosine": 0.56436,
+          "signal": false,
+          "score": 0.56436
+        },
+        {
+          "frame": "cancel",
+          "cosine": 0.54772,
+          "signal": false,
+          "score": 0.54772
+        },
+        {
+          "frame": "fibers",
+          "cosine": 0.52839,
+          "signal": false,
+          "score": 0.52839
+        }
+      ],
+      "model_vote": "fibers",
+      "review": "类比",
+      "failure_tag": null,
+      "inputs": {
+        "gap": "已有的见证依赖具体对象。缺少控制这种依赖、获得统一见证的依据。",
+        "structure": "已知对每个 x 可选一个见证 c(x)，目标是所有 x 共用同一见证。 三个整数的素因子并集相同，是否能认定三个位置分别具有相同的素因子集合？"
+      },
+      "verified": false,
+      "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+      "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+      "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+    },
+    "B": {
+      "native": {
+        "problem": "两多项式在一批不同样本点上重合，是否可以认定它们恒等？"
+      },
+      "frame": "finite",
+      "name": "有限证据与整体",
+      "source": "auto",
+      "status": "仅类比",
+      "abstract": "在子集 S 上已知两个规则的限制一致，目标是确定整个定义域上的规则。",
+      "gap": "有限观测能否决定整体，取决于允许的对象还有多少未受控制的自由度。",
+      "next_check": "寻找限制相同而在 S 外不同的两种延拓，或给出确定性所需的复杂度界。",
+      "views": [
+        {
+          "id": "fiber",
+          "field": "集合",
+          "status": "Analogy",
+          "requires": "f、g 在同一集合 X 上，目标是经 f 的像分解 g",
+          "declared": false,
+          "rule": "存在 h:f(X)→Z 使 g=h∘f，当且仅当 f(x)=f(y) 总能推出 g(x)=g(y)。",
+          "relation_if_applicable": "Equivalent",
+          "verified": false
+        },
+        {
+          "id": "polynomial",
+          "field": "代数",
+          "status": "Analogy",
+          "requires": "目标是比较某域上次数至多为 d 的两个一元多项式",
+          "declared": false,
+          "rule": "若在至少 d+1 个两两不同的点上相等，则两多项式恒等。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        },
+        {
+          "id": "dense",
+          "field": "拓扑",
+          "status": "Analogy",
+          "requires": "比较同一定义域上取值于同一 Hausdorff 空间的两个连续映射",
+          "declared": false,
+          "rule": "若在稠密子集上相等，则处处相等。有限样本未必稠密。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        }
+      ],
+      "ranking": [
+        {
+          "frame": "finite",
+          "cosine": 0.56286,
+          "signal": true,
+          "score": 0.68286
+        },
+        {
+          "frame": "uniform",
+          "cosine": 0.61185,
+          "signal": false,
+          "score": 0.61185
+        },
+        {
+          "frame": "fibers",
+          "cosine": 0.60879,
+          "signal": false,
+          "score": 0.60879
+        }
+      ],
+      "model_vote": "finite",
+      "review": "类比",
+      "failure_tag": null,
+      "inputs": {
+        "gap": "有限观测能否决定整体，取决于允许的对象还有多少未受控制的自由度。",
+        "structure": "在子集 S 上已知两个规则的限制一致，目标是确定整个定义域上的规则。 两多项式在一批不同样本点上重合，是否可以认定它们恒等？"
+      },
+      "verified": false,
+      "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+      "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+      "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+    },
+    "C": {
+      "native": {
+        "problem": "函数列逐点趋于零，能否推出一致收敛？"
+      },
+      "frame": "uniform",
+      "name": "量词与一致控制",
+      "source": "auto",
+      "status": "仅类比",
+      "abstract": "已知对每个 x 可选一个见证 c(x)，目标是所有 x 共用同一见证。",
+      "gap": "已有的见证依赖具体对象。缺少控制这种依赖、获得统一见证的依据。",
+      "next_check": "明确见证的依赖关系。若性质对界单调，检查各实例所需界的上确界是否有限。",
+      "views": [
+        {
+          "id": "uniform",
+          "field": "逻辑",
+          "status": "Analogy",
+          "requires": "目标是找一个统一见证 c，使所有 x 满足 P(x,c)",
+          "declared": false,
+          "rule": "∃c ∀x P(x,c) 蕴含 ∀x ∃c P(x,c)。反向需要额外依据。",
+          "relation_if_applicable": "Necessary",
+          "verified": false
+        },
+        {
+          "id": "compact",
+          "field": "拓扑",
+          "status": "Analogy",
+          "requires": "定义域紧，目标是把局部上界推广为全局上界",
+          "declared": false,
+          "rule": "若每点有开邻域及其上的有限上界，取有限子覆盖，再取最大上界即可。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        },
+        {
+          "id": "banach",
+          "field": "泛函分析",
+          "status": "Analogy",
+          "requires": "从 Banach 空间到固定赋范空间的一族有界线性算子，目标是算子范数一致有界",
+          "declared": false,
+          "rule": "若对每个 x 都有 sup_T ‖Tx‖<∞，则 sup_T ‖T‖<∞。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        }
+      ],
+      "ranking": [
+        {
+          "frame": "uniform",
+          "cosine": 0.54875,
+          "signal": true,
+          "score": 0.66875
+        },
+        {
+          "frame": "compactness",
+          "cosine": 0.64412,
+          "signal": false,
+          "score": 0.64412
+        },
+        {
+          "frame": "commute",
+          "cosine": 0.57301,
+          "signal": false,
+          "score": 0.57301
+        }
+      ],
+      "model_vote": "uniform",
+      "review": "类比",
+      "failure_tag": null,
+      "inputs": {
+        "gap": "已有的见证依赖具体对象。缺少控制这种依赖、获得统一见证的依据。",
+        "structure": "已知对每个 x 可选一个见证 c(x)，目标是所有 x 共用同一见证。 函数列逐点趋于零，能否推出一致收敛？"
+      },
+      "verified": false,
+      "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+      "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+      "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+    },
+    "D": {
+      "native": {
+        "problem": "矩阵方程 AB=AC 两端能否同时消去 A？"
+      },
+      "frame": "cancel",
+      "name": "消去与退化",
+      "source": "auto",
+      "status": "仅类比",
+      "abstract": "已知 T(u)=T(v)，希望消去 T，得到 u=v。",
+      "gap": "公共作用可能把不同输入送到相同结果。必须排除不可区分的方向或退化的取值。",
+      "next_check": "限制在原题允许的范围。对乘积先分出零因子的情形，对线性作用再检查差向量。",
+      "views": [
+        {
+          "id": "injective",
+          "field": "集合",
+          "status": "Analogy",
+          "requires": "目标是在指定集合 D 内对任意 u,v 消去共同映射 T",
+          "declared": false,
+          "rule": "对任意 u,v∈D，T(u)=T(v) 蕴含 u=v，当且仅当 T 在 D 上单射。",
+          "relation_if_applicable": "Equivalent",
+          "verified": false
+        },
+        {
+          "id": "linear_cancel",
+          "field": "代数",
+          "status": "Analogy",
+          "requires": "T 为线性映射，要求在整个定义域消去 T",
+          "declared": false,
+          "rule": "对所有 u,v 能从 T(u)=T(v) 推出 u=v，当且仅当 ker T={0}。",
+          "relation_if_applicable": "Equivalent",
+          "verified": false
+        },
+        {
+          "id": "point_cancel",
+          "field": "代数",
+          "status": "Analogy",
+          "requires": "等式 H(t)P(t)=H(t)Q(t) 在域上逐点成立，目标是逐点消去 H",
+          "declared": false,
+          "rule": "在 H(t)≠0 的点可得 P(t)=Q(t)。零点需另行处理。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        },
+        {
+          "id": "lower",
+          "field": "泛函分析",
+          "status": "Analogy",
+          "requires": "T 为赋范空间之间的线性映射，要求单射且像上的逆有界",
+          "declared": false,
+          "rule": "这等价于存在 c>0 对所有 x 成立 ‖Tx‖≥c‖x‖。",
+          "relation_if_applicable": "Equivalent",
+          "verified": false
+        }
+      ],
+      "ranking": [
+        {
+          "frame": "cancel",
+          "cosine": 0.73308,
+          "signal": true,
+          "score": 0.85308
+        },
+        {
+          "frame": "fibers",
+          "cosine": 0.50907,
+          "signal": false,
+          "score": 0.50907
+        },
+        {
+          "frame": "commute",
+          "cosine": 0.50286,
+          "signal": false,
+          "score": 0.50286
+        }
+      ],
+      "model_vote": "cancel",
+      "review": "类比",
+      "failure_tag": null,
+      "inputs": {
+        "gap": "公共作用可能把不同输入送到相同结果。必须排除不可区分的方向或退化的取值。",
+        "structure": "已知 T(u)=T(v)，希望消去 T，得到 u=v。 矩阵方程 AB=AC 两端能否同时消去 A？"
+      },
+      "verified": false,
+      "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+      "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+      "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+    },
+    "E": {
+      "native": {
+        "problem": "图中每一小块都能用两色染色，怎样得到整个图的染色？"
+      },
+      "frame": "uniform",
+      "name": "量词与一致控制",
+      "source": "auto",
+      "status": "仅类比",
+      "abstract": "已知对每个 x 可选一个见证 c(x)，目标是所有 x 共用同一见证。",
+      "gap": "已有的见证依赖具体对象。缺少控制这种依赖、获得统一见证的依据。",
+      "next_check": "明确见证的依赖关系。若性质对界单调，检查各实例所需界的上确界是否有限。",
+      "views": [
+        {
+          "id": "uniform",
+          "field": "逻辑",
+          "status": "Analogy",
+          "requires": "目标是找一个统一见证 c，使所有 x 满足 P(x,c)",
+          "declared": false,
+          "rule": "∃c ∀x P(x,c) 蕴含 ∀x ∃c P(x,c)。反向需要额外依据。",
+          "relation_if_applicable": "Necessary",
+          "verified": false
+        },
+        {
+          "id": "compact",
+          "field": "拓扑",
+          "status": "Analogy",
+          "requires": "定义域紧，目标是把局部上界推广为全局上界",
+          "declared": false,
+          "rule": "若每点有开邻域及其上的有限上界，取有限子覆盖，再取最大上界即可。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        },
+        {
+          "id": "banach",
+          "field": "泛函分析",
+          "status": "Analogy",
+          "requires": "从 Banach 空间到固定赋范空间的一族有界线性算子，目标是算子范数一致有界",
+          "declared": false,
+          "rule": "若对每个 x 都有 sup_T ‖Tx‖<∞，则 sup_T ‖T‖<∞。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        }
+      ],
+      "ranking": [
+        {
+          "frame": "uniform",
+          "cosine": 0.45579,
+          "signal": true,
+          "score": 0.57579
+        },
+        {
+          "frame": "glue",
+          "cosine": 0.56036,
+          "signal": false,
+          "score": 0.56036
+        },
+        {
+          "frame": "induction",
+          "cosine": 0.48968,
+          "signal": false,
+          "score": 0.48968
+        }
+      ],
+      "model_vote": "glue",
+      "review": "类比",
+      "failure_tag": null,
+      "inputs": {
+        "gap": "已有的见证依赖具体对象。缺少控制这种依赖、获得统一见证的依据。",
+        "structure": "已知对每个 x 可选一个见证 c(x)，目标是所有 x 共用同一见证。 图中每一小块都能用两色染色，怎样得到整个图的染色？"
+      },
+      "verified": false,
+      "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+      "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+      "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+    },
+    "F": {
+      "native": {
+        "problem": "递推数列的归纳证明卡住了，只知道前一步的正负性。"
+      },
+      "frame": "induction",
+      "name": "归纳闭合",
+      "source": "auto",
+      "status": "候选结构",
+      "abstract": "状态沿更新规则演化，当前性质需要传给后继状态。",
+      "gap": "仅保留目标性质可能不足以执行一步推导。需要找出更新中仍然使用、却被当前描述遗漏的量。",
+      "next_check": "从下一步所需条件反推要共同维护的量，分别检查初态和保持性。",
+      "views": [
+        {
+          "id": "invariant",
+          "field": "逻辑",
+          "status": "Conditional",
+          "requires": "目标为沿离散递推从初态开始的所有可达状态满足 P",
+          "declared": false,
+          "rule": "找出蕴含 P 的不变量 I。证明初态满足 I，且每次合法更新都保持 I。",
+          "relation_if_applicable": "Sufficient",
+          "verified": false
+        }
+      ],
+      "ranking": [
+        {
+          "frame": "induction",
+          "cosine": 0.68473,
+          "signal": false,
+          "score": 0.68473
+        },
+        {
+          "frame": "compactness",
+          "cosine": 0.58798,
+          "signal": false,
+          "score": 0.58798
+        },
+        {
+          "frame": "stability",
+          "cosine": 0.5118,
+          "signal": false,
+          "score": 0.5118
+        }
+      ],
+      "model_vote": "induction",
+      "review": "相符",
+      "failure_tag": null,
+      "inputs": {
+        "gap": "仅保留目标性质可能不足以执行一步推导。需要找出更新中仍然使用、却被当前描述遗漏的量。",
+        "structure": "状态沿更新规则演化，当前性质需要传给后继状态。 递推数列的归纳证明卡住了，只知道前一步的正负性。"
+      },
+      "verified": false,
+      "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+      "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+      "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+    }
+  },
+  "queries": [
+    {
+      "text": "矩阵的每行只保存一个元素频数表。两矩阵的这些表相同，可否推出每个条目相同？",
+      "expected": "A",
+      "ranked": {
+        "raw": [
+          "D",
+          "B",
+          "A",
+          "C",
+          "E",
+          "F"
+        ],
+        "gap": [
+          "B",
+          "F",
+          "C",
+          "D",
+          "E",
+          "A"
+        ],
+        "combined": [
+          "B",
+          "D",
+          "F",
+          "C",
+          "A",
+          "E"
+        ],
+        "both_auto": [
+          "B",
+          "D",
+          "F",
+          "A",
+          "C",
+          "E"
+        ]
+      },
+      "cosines": {
+        "raw": {
+          "A": 0.5602828787577502,
+          "B": 0.5848136175593477,
+          "C": 0.47614578313662664,
+          "D": 0.5896753751274483,
+          "E": 0.41813316373267606,
+          "F": 0.3849635087035156
+        },
+        "gap": {
+          "A": 0.469166199641975,
+          "B": 0.660084924750294,
+          "C": 0.5199448950652915,
+          "D": 0.5159479108143349,
+          "E": 0.48491650054312535,
+          "F": 0.5683280772081855
+        },
+        "combined": {
+          "A": 0.49308110817686734,
+          "B": 0.6431176957518926,
+          "C": 0.5096427842654844,
+          "D": 0.5304225547579489,
+          "E": 0.4727599512619346,
+          "F": 0.5177372059927566
+        },
+        "both_auto": {
+          "A": 0.569405378836268,
+          "B": 0.6013646563206811,
+          "C": 0.5644908018068571,
+          "D": 0.5821537493320801,
+          "E": 0.5436237264405308,
+          "F": 0.5766503581530422
+        }
+      },
+      "alignment": {
+        "native": {
+          "problem": "矩阵的每行只保存一个元素频数表。两矩阵的这些表相同，可否推出每个条目相同？"
+        },
+        "frame": "fibers",
+        "name": "信息与纤维",
+        "source": "auto",
+        "status": "仅类比",
+        "abstract": "在允许的对象 X 上只能观察 f(x)，目标是恢复 g(x)。",
+        "gap": "同一观测值的原像中，目标量仍可能变化。需要检查观测是否保留了区分目标所需的信息。",
+        "next_check": "先找满足原约束且 f 相同、g 不同的一对对象，特别检查保留观测的置换。只有目标是恢复原对象时才要求 f 单射。",
+        "views": [
+          {
+            "id": "fiber",
+            "field": "集合",
+            "status": "Analogy",
+            "requires": "f、g 在同一集合 X 上，目标是经 f 的像分解 g",
+            "declared": false,
+            "rule": "存在 h:f(X)→Z 使 g=h∘f，当且仅当 f(x)=f(y) 总能推出 g(x)=g(y)。",
+            "relation_if_applicable": "Equivalent",
+            "verified": false
+          },
+          {
+            "id": "kernel",
+            "field": "代数",
+            "status": "Analogy",
+            "requires": "f、g 是同一域上同一定义域的线性映射，要求线性分解",
+            "declared": false,
+            "rule": "存在定义在 f(X) 上的线性 h 使 g=h∘f，当且仅当 ker f ⊆ ker g。",
+            "relation_if_applicable": "Equivalent",
+            "verified": false
+          },
+          {
+            "id": "quotient",
+            "field": "拓扑",
+            "status": "Analogy",
+            "requires": "f:X→Y 是商映射，g:X→Z 连续，要求连续分解",
+            "declared": false,
+            "rule": "若 g 在 f 的各纤维上为常值，则存在唯一连续 h:Y→Z 使 g=h∘f。",
+            "relation_if_applicable": "Sufficient",
+            "verified": false
+          },
+          {
+            "id": "bounded",
+            "field": "泛函分析",
+            "status": "Analogy",
+            "requires": "f、g 是同域赋范空间之间的线性映射，要求在 f(X) 上有界线性分解",
+            "declared": false,
+            "rule": "存在有界线性 h:f(X)→Z 使 g=h∘f，当且仅当存在统一 C≥0 使所有 x 满足 ‖g(x)‖≤C‖f(x)‖。不含向整个陪域延拓。",
+            "relation_if_applicable": "Equivalent",
+            "verified": false
+          }
+        ],
+        "ranking": [
+          {
+            "frame": "fibers",
+            "cosine": 0.55022,
+            "signal": true,
+            "score": 0.67022
+          },
+          {
+            "frame": "cancel",
+            "cosine": 0.51275,
+            "signal": false,
+            "score": 0.51275
+          },
+          {
+            "frame": "uniform",
+            "cosine": 0.46797,
+            "signal": false,
+            "score": 0.46797
+          }
+        ],
+        "model_vote": "fibers",
+        "review": "类比",
+        "failure_tag": null,
+        "inputs": {
+          "gap": "同一观测值的原像中，目标量仍可能变化。需要检查观测是否保留了区分目标所需的信息。",
+          "structure": "在允许的对象 X 上只能观察 f(x)，目标是恢复 g(x)。 矩阵的每行只保存一个元素频数表。两矩阵的这些表相同，可否推出每个条目相同？"
+        },
+        "verified": false,
+        "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+        "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+        "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+      }
+    },
+    {
+      "text": "两个递推数列在前 50 项完全相同，递推的阶数未给出。之后也相等吗？",
+      "expected": "B",
+      "ranked": {
+        "raw": [
+          "F",
+          "B",
+          "C",
+          "A",
+          "E",
+          "D"
+        ],
+        "gap": [
+          "B",
+          "F",
+          "C",
+          "E",
+          "A",
+          "D"
+        ],
+        "combined": [
+          "B",
+          "F",
+          "C",
+          "E",
+          "A",
+          "D"
+        ],
+        "both_auto": [
+          "B",
+          "C",
+          "F",
+          "A",
+          "E",
+          "D"
+        ]
+      },
+      "cosines": {
+        "raw": {
+          "A": 0.5430982864545886,
+          "B": 0.627206799545776,
+          "C": 0.571089875315978,
+          "D": 0.468506999256095,
+          "E": 0.47822583547396824,
+          "F": 0.7032597441518628
+        },
+        "gap": {
+          "A": 0.395230300882259,
+          "B": 0.7669836828587405,
+          "C": 0.510558042876607,
+          "D": 0.33456576535644295,
+          "E": 0.4723853327515637,
+          "F": 0.5788020618165615
+        },
+        "combined": {
+          "A": 0.43601927538988655,
+          "B": 0.7199081810125071,
+          "C": 0.5237968620459817,
+          "D": 0.35651229331228423,
+          "E": 0.46888680729629745,
+          "F": 0.5939634347605531
+        },
+        "both_auto": {
+          "A": 0.5792620501833042,
+          "B": 0.9479334577521166,
+          "C": 0.5974717508281617,
+          "D": 0.4754811939812116,
+          "E": 0.5671783344898049,
+          "F": 0.5913596719210753
+        }
+      },
+      "alignment": {
+        "native": {
+          "problem": "两个递推数列在前 50 项完全相同，递推的阶数未给出。之后也相等吗？"
+        },
+        "frame": "finite",
+        "name": "有限证据与整体",
+        "source": "auto",
+        "status": "仅类比",
+        "abstract": "在子集 S 上已知两个规则的限制一致，目标是确定整个定义域上的规则。",
+        "gap": "有限观测能否决定整体，取决于允许的对象还有多少未受控制的自由度。",
+        "next_check": "寻找限制相同而在 S 外不同的两种延拓，或给出确定性所需的复杂度界。",
+        "views": [
+          {
+            "id": "fiber",
+            "field": "集合",
+            "status": "Analogy",
+            "requires": "f、g 在同一集合 X 上，目标是经 f 的像分解 g",
+            "declared": false,
+            "rule": "存在 h:f(X)→Z 使 g=h∘f，当且仅当 f(x)=f(y) 总能推出 g(x)=g(y)。",
+            "relation_if_applicable": "Equivalent",
+            "verified": false
+          },
+          {
+            "id": "polynomial",
+            "field": "代数",
+            "status": "Analogy",
+            "requires": "目标是比较某域上次数至多为 d 的两个一元多项式",
+            "declared": false,
+            "rule": "若在至少 d+1 个两两不同的点上相等，则两多项式恒等。",
+            "relation_if_applicable": "Sufficient",
+            "verified": false
+          },
+          {
+            "id": "dense",
+            "field": "拓扑",
+            "status": "Analogy",
+            "requires": "比较同一定义域上取值于同一 Hausdorff 空间的两个连续映射",
+            "declared": false,
+            "rule": "若在稠密子集上相等，则处处相等。有限样本未必稠密。",
+            "relation_if_applicable": "Sufficient",
+            "verified": false
+          }
+        ],
+        "ranking": [
+          {
+            "frame": "finite",
+            "cosine": 0.54858,
+            "signal": true,
+            "score": 0.66858
+          },
+          {
+            "frame": "induction",
+            "cosine": 0.61792,
+            "signal": false,
+            "score": 0.61792
+          },
+          {
+            "frame": "compactness",
+            "cosine": 0.54031,
+            "signal": false,
+            "score": 0.54031
+          }
+        ],
+        "model_vote": "finite",
+        "review": "类比",
+        "failure_tag": null,
+        "inputs": {
+          "gap": "有限观测能否决定整体，取决于允许的对象还有多少未受控制的自由度。",
+          "structure": "在子集 S 上已知两个规则的限制一致，目标是确定整个定义域上的规则。 两个递推数列在前 50 项完全相同，递推的阶数未给出。之后也相等吗？"
+        },
+        "verified": false,
+        "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+        "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+        "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+      }
+    },
+    {
+      "text": "对图族里的每张图都找到了一个有效的染色算法。能给出对整个图族通用的颜色上限吗？",
+      "expected": "C",
+      "ranked": {
+        "raw": [
+          "E",
+          "A",
+          "B",
+          "F",
+          "C",
+          "D"
+        ],
+        "gap": [
+          "B",
+          "F",
+          "C",
+          "E",
+          "A",
+          "D"
+        ],
+        "combined": [
+          "B",
+          "E",
+          "F",
+          "A",
+          "C",
+          "D"
+        ],
+        "both_auto": [
+          "E",
+          "A",
+          "C",
+          "B",
+          "F",
+          "D"
+        ]
+      },
+      "cosines": {
+        "raw": {
+          "A": 0.45031315611451744,
+          "B": 0.3643121962213368,
+          "C": 0.34078720511887667,
+          "D": 0.25415457625645527,
+          "E": 0.738807247295364,
+          "F": 0.3571646469268499
+        },
+        "gap": {
+          "A": 0.4341974166512242,
+          "B": 0.6118021143939629,
+          "C": 0.49005299219035864,
+          "D": 0.4038536298198961,
+          "E": 0.4463835781852255,
+          "F": 0.5639133149954263
+        },
+        "combined": {
+          "A": 0.450115394815046,
+          "B": 0.5498645980621727,
+          "C": 0.4461324548719068,
+          "D": 0.36669282483420906,
+          "E": 0.5259956263774702,
+          "F": 0.5005109116506534
+        },
+        "both_auto": {
+          "A": 0.8838794974111713,
+          "B": 0.5636360680044297,
+          "C": 0.8664501470883805,
+          "D": 0.41603497898993,
+          "E": 0.9681403864928204,
+          "F": 0.5080157141533268
+        }
+      },
+      "alignment": {
+        "native": {
+          "problem": "对图族里的每张图都找到了一个有效的染色算法。能给出对整个图族通用的颜色上限吗？"
+        },
+        "frame": "uniform",
+        "name": "量词与一致控制",
+        "source": "auto",
+        "status": "仅类比",
+        "abstract": "已知对每个 x 可选一个见证 c(x)，目标是所有 x 共用同一见证。",
+        "gap": "已有的见证依赖具体对象。缺少控制这种依赖、获得统一见证的依据。",
+        "next_check": "明确见证的依赖关系。若性质对界单调，检查各实例所需界的上确界是否有限。",
+        "views": [
+          {
+            "id": "uniform",
+            "field": "逻辑",
+            "status": "Analogy",
+            "requires": "目标是找一个统一见证 c，使所有 x 满足 P(x,c)",
+            "declared": false,
+            "rule": "∃c ∀x P(x,c) 蕴含 ∀x ∃c P(x,c)。反向需要额外依据。",
+            "relation_if_applicable": "Necessary",
+            "verified": false
+          },
+          {
+            "id": "compact",
+            "field": "拓扑",
+            "status": "Analogy",
+            "requires": "定义域紧，目标是把局部上界推广为全局上界",
+            "declared": false,
+            "rule": "若每点有开邻域及其上的有限上界，取有限子覆盖，再取最大上界即可。",
+            "relation_if_applicable": "Sufficient",
+            "verified": false
+          },
+          {
+            "id": "banach",
+            "field": "泛函分析",
+            "status": "Analogy",
+            "requires": "从 Banach 空间到固定赋范空间的一族有界线性算子，目标是算子范数一致有界",
+            "declared": false,
+            "rule": "若对每个 x 都有 sup_T ‖Tx‖<∞，则 sup_T ‖T‖<∞。",
+            "relation_if_applicable": "Sufficient",
+            "verified": false
+          }
+        ],
+        "ranking": [
+          {
+            "frame": "uniform",
+            "cosine": 0.46606,
+            "signal": true,
+            "score": 0.58606
+          },
+          {
+            "frame": "compactness",
+            "cosine": 0.43191,
+            "signal": false,
+            "score": 0.43191
+          },
+          {
+            "frame": "glue",
+            "cosine": 0.41657,
+            "signal": false,
+            "score": 0.41657
+          }
+        ],
+        "model_vote": "glue",
+        "review": "类比",
+        "failure_tag": null,
+        "inputs": {
+          "gap": "已有的见证依赖具体对象。缺少控制这种依赖、获得统一见证的依据。",
+          "structure": "已知对每个 x 可选一个见证 c(x)，目标是所有 x 共用同一见证。 对图族里的每张图都找到了一个有效的染色算法。能给出对整个图族通用的颜色上限吗？"
+        },
+        "verified": false,
+        "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+        "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+        "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+      }
+    },
+    {
+      "text": "多项式等式在一组点上写成 H(t)P(t)=H(t)Q(t)，可以约去 H(t) 吗？",
+      "expected": "D",
+      "ranked": {
+        "raw": [
+          "B",
+          "D",
+          "A",
+          "C",
+          "E",
+          "F"
+        ],
+        "gap": [
+          "B",
+          "E",
+          "C",
+          "D",
+          "A",
+          "F"
+        ],
+        "combined": [
+          "B",
+          "D",
+          "E",
+          "C",
+          "A",
+          "F"
+        ],
+        "both_auto": [
+          "D",
+          "B",
+          "C",
+          "A",
+          "F",
+          "E"
+        ]
+      },
+      "cosines": {
+        "raw": {
+          "A": 0.541556887597403,
+          "B": 0.716537996233672,
+          "C": 0.5045432761103955,
+          "D": 0.5786392099752315,
+          "E": 0.44394335465547613,
+          "F": 0.4346441148363534
+        },
+        "gap": {
+          "A": 0.49783404187833274,
+          "B": 0.6038344598103307,
+          "C": 0.5142754942821504,
+          "D": 0.5114964584146878,
+          "E": 0.5719397713189128,
+          "F": 0.4478122102877652
+        },
+        "combined": {
+          "A": 0.5083491031098938,
+          "B": 0.6417262711884736,
+          "C": 0.5131813853323192,
+          "D": 0.5533123369901355,
+          "E": 0.5359226337801971,
+          "F": 0.45090301802152805
+        },
+        "both_auto": {
+          "A": 0.4712944142046489,
+          "B": 0.5201504167160317,
+          "C": 0.47762510801828173,
+          "D": 0.9332764504055835,
+          "E": 0.4529384276595142,
+          "F": 0.46611277184067496
+        }
+      },
+      "alignment": {
+        "native": {
+          "problem": "多项式等式在一组点上写成 H(t)P(t)=H(t)Q(t)，可以约去 H(t) 吗？"
+        },
+        "frame": "cancel",
+        "name": "消去与退化",
+        "source": "auto",
+        "status": "仅类比",
+        "abstract": "已知 T(u)=T(v)，希望消去 T，得到 u=v。",
+        "gap": "公共作用可能把不同输入送到相同结果。必须排除不可区分的方向或退化的取值。",
+        "next_check": "限制在原题允许的范围。对乘积先分出零因子的情形，对线性作用再检查差向量。",
+        "views": [
+          {
+            "id": "injective",
+            "field": "集合",
+            "status": "Analogy",
+            "requires": "目标是在指定集合 D 内对任意 u,v 消去共同映射 T",
+            "declared": false,
+            "rule": "对任意 u,v∈D，T(u)=T(v) 蕴含 u=v，当且仅当 T 在 D 上单射。",
+            "relation_if_applicable": "Equivalent",
+            "verified": false
+          },
+          {
+            "id": "linear_cancel",
+            "field": "代数",
+            "status": "Analogy",
+            "requires": "T 为线性映射，要求在整个定义域消去 T",
+            "declared": false,
+            "rule": "对所有 u,v 能从 T(u)=T(v) 推出 u=v，当且仅当 ker T={0}。",
+            "relation_if_applicable": "Equivalent",
+            "verified": false
+          },
+          {
+            "id": "point_cancel",
+            "field": "代数",
+            "status": "Analogy",
+            "requires": "等式 H(t)P(t)=H(t)Q(t) 在域上逐点成立，目标是逐点消去 H",
+            "declared": false,
+            "rule": "在 H(t)≠0 的点可得 P(t)=Q(t)。零点需另行处理。",
+            "relation_if_applicable": "Sufficient",
+            "verified": false
+          },
+          {
+            "id": "lower",
+            "field": "泛函分析",
+            "status": "Analogy",
+            "requires": "T 为赋范空间之间的线性映射，要求单射且像上的逆有界",
+            "declared": false,
+            "rule": "这等价于存在 c>0 对所有 x 成立 ‖Tx‖≥c‖x‖。",
+            "relation_if_applicable": "Equivalent",
+            "verified": false
+          }
+        ],
+        "ranking": [
+          {
+            "frame": "cancel",
+            "cosine": 0.70036,
+            "signal": true,
+            "score": 0.82036
+          },
+          {
+            "frame": "commute",
+            "cosine": 0.53108,
+            "signal": false,
+            "score": 0.53108
+          },
+          {
+            "frame": "uniform",
+            "cosine": 0.51016,
+            "signal": false,
+            "score": 0.51016
+          }
+        ],
+        "model_vote": "cancel",
+        "review": "类比",
+        "failure_tag": null,
+        "inputs": {
+          "gap": "公共作用可能把不同输入送到相同结果。必须排除不可区分的方向或退化的取值。",
+          "structure": "已知 T(u)=T(v)，希望消去 T，得到 u=v。 多项式等式在一组点上写成 H(t)P(t)=H(t)Q(t)，可以约去 H(t) 吗？"
+        },
+        "verified": false,
+        "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+        "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+        "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+      }
+    },
+    {
+      "text": "在每个区间上从函数列里得到了一个局部候选极限，怎样定义同一个全局函数？",
+      "expected": "E",
+      "ranked": {
+        "raw": [
+          "C",
+          "B",
+          "F",
+          "E",
+          "A",
+          "D"
+        ],
+        "gap": [
+          "E",
+          "B",
+          "A",
+          "C",
+          "F",
+          "D"
+        ],
+        "combined": [
+          "E",
+          "B",
+          "A",
+          "C",
+          "F",
+          "D"
+        ],
+        "both_auto": [
+          "C",
+          "F",
+          "D",
+          "E",
+          "B",
+          "A"
+        ]
+      },
+      "cosines": {
+        "raw": {
+          "A": 0.4490418044356453,
+          "B": 0.5310069935230249,
+          "C": 0.6908123194515446,
+          "D": 0.37112919696681135,
+          "E": 0.4599776855273932,
+          "F": 0.5013784910839817
+        },
+        "gap": {
+          "A": 0.5633607445777792,
+          "B": 0.5875054333643541,
+          "C": 0.5139585172206473,
+          "D": 0.4240600067431537,
+          "E": 0.6498608100195954,
+          "F": 0.4856653271435644
+        },
+        "combined": {
+          "A": 0.5307734340584476,
+          "B": 0.5605676737824498,
+          "C": 0.5209536099574195,
+          "D": 0.40541710950474535,
+          "E": 0.5960538990110262,
+          "F": 0.459763492433329
+        },
+        "both_auto": {
+          "A": 0.49160252826296236,
+          "B": 0.4974742677982212,
+          "C": 0.5300667474680336,
+          "D": 0.4998035031537257,
+          "E": 0.49921752020176474,
+          "F": 0.5085723384622145
+        }
+      },
+      "alignment": {
+        "native": {
+          "problem": "在每个区间上从函数列里得到了一个局部候选极限，怎样定义同一个全局函数？"
+        },
+        "frame": "glue",
+        "name": "局部相容与拼接",
+        "source": "auto",
+        "status": "仅类比",
+        "abstract": "一组局部对象分别定义在覆盖的各部分，需要得到同一个全局对象。",
+        "gap": "局部存在没有保证交叠处给出相同数据，还需检查拼接后是否保留目标性质。",
+        "next_check": "逐个检查交叠上的限制是否相等，并另查所有跨区域约束是否覆盖。",
+        "views": [
+          {
+            "id": "glue_sets",
+            "field": "集合",
+            "status": "Analogy",
+            "requires": "覆盖上的各局部函数取值于共同集合，目标仅为拼成一个函数",
+            "declared": false,
+            "rule": "存在延拓所有局部函数的全局函数，当且仅当各对函数在交叠处相等。其余约束需另查。",
+            "relation_if_applicable": "Equivalent",
+            "verified": false
+          },
+          {
+            "id": "glue_open",
+            "field": "拓扑",
+            "status": "Analogy",
+            "requires": "开覆盖上的局部连续映射取值于同一拓扑空间，目标是连续拼接",
+            "declared": false,
+            "rule": "两两在交叠处相等可保证唯一的连续拼接。",
+            "relation_if_applicable": "Sufficient",
+            "verified": false
+          }
+        ],
+        "ranking": [
+          {
+            "frame": "glue",
+            "cosine": 0.6732,
+            "signal": true,
+            "score": 0.7932
+          },
+          {
+            "frame": "compactness",
+            "cosine": 0.70285,
+            "signal": false,
+            "score": 0.70285
+          },
+          {
+            "frame": "commute",
+            "cosine": 0.64672,
+            "signal": false,
+            "score": 0.64672
+          }
+        ],
+        "model_vote": "glue",
+        "review": "类比",
+        "failure_tag": null,
+        "inputs": {
+          "gap": "局部存在没有保证交叠处给出相同数据，还需检查拼接后是否保留目标性质。",
+          "structure": "一组局部对象分别定义在覆盖的各部分，需要得到同一个全局对象。 在每个区间上从函数列里得到了一个局部候选极限，怎样定义同一个全局函数？"
+        },
+        "verified": false,
+        "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+        "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+        "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+      }
+    },
+    {
+      "text": "沿着整数构造步骤追踪素因子集合，怎样证明每一步都满足同一性质？",
+      "expected": "F",
+      "ranked": {
+        "raw": [
+          "A",
+          "F",
+          "E",
+          "B",
+          "C",
+          "D"
+        ],
+        "gap": [
+          "F",
+          "B",
+          "C",
+          "D",
+          "A",
+          "E"
+        ],
+        "combined": [
+          "F",
+          "A",
+          "B",
+          "C",
+          "E",
+          "D"
+        ],
+        "both_auto": [
+          "F",
+          "A",
+          "C",
+          "E",
+          "B",
+          "D"
+        ]
+      },
+      "cosines": {
+        "raw": {
+          "A": 0.7505029930675312,
+          "B": 0.5223506886408326,
+          "C": 0.5074536545861831,
+          "D": 0.46410919121514826,
+          "E": 0.5441151359489675,
+          "F": 0.6299792954985756
+        },
+        "gap": {
+          "A": 0.4745203256288206,
+          "B": 0.538277979222562,
+          "C": 0.4986800218609701,
+          "D": 0.47855468981042804,
+          "E": 0.4741023824311083,
+          "F": 0.7107794358732208
+        },
+        "combined": {
+          "A": 0.5330751567577051,
+          "B": 0.5302115475950469,
+          "C": 0.5000819876507052,
+          "D": 0.4724764170720638,
+          "E": 0.4929372631542432,
+          "F": 0.6901928605582776
+        },
+        "both_auto": {
+          "A": 0.5958925261249917,
+          "B": 0.5587605759476612,
+          "C": 0.56719328834241,
+          "D": 0.47407999785634225,
+          "E": 0.5660280685411595,
+          "F": 0.9393272314386228
+        }
+      },
+      "alignment": {
+        "native": {
+          "problem": "沿着整数构造步骤追踪素因子集合，怎样证明每一步都满足同一性质？"
+        },
+        "frame": "induction",
+        "name": "归纳闭合",
+        "source": "auto",
+        "status": "仅类比",
+        "abstract": "状态沿更新规则演化，当前性质需要传给后继状态。",
+        "gap": "仅保留目标性质可能不足以执行一步推导。需要找出更新中仍然使用、却被当前描述遗漏的量。",
+        "next_check": "从下一步所需条件反推要共同维护的量，分别检查初态和保持性。",
+        "views": [
+          {
+            "id": "invariant",
+            "field": "逻辑",
+            "status": "Analogy",
+            "requires": "目标为沿离散递推从初态开始的所有可达状态满足 P",
+            "declared": false,
+            "rule": "找出蕴含 P 的不变量 I。证明初态满足 I，且每次合法更新都保持 I。",
+            "relation_if_applicable": "Sufficient",
+            "verified": false
+          }
+        ],
+        "ranking": [
+          {
+            "frame": "induction",
+            "cosine": 0.63777,
+            "signal": true,
+            "score": 0.75777
+          },
+          {
+            "frame": "cancel",
+            "cosine": 0.56738,
+            "signal": false,
+            "score": 0.56738
+          },
+          {
+            "frame": "compactness",
+            "cosine": 0.54368,
+            "signal": false,
+            "score": 0.54368
+          }
+        ],
+        "model_vote": "induction",
+        "review": "类比",
+        "failure_tag": null,
+        "inputs": {
+          "gap": "仅保留目标性质可能不足以执行一步推导。需要找出更新中仍然使用、却被当前描述遗漏的量。",
+          "structure": "状态沿更新规则演化，当前性质需要传给后继状态。 沿着整数构造步骤追踪素因子集合，怎样证明每一步都满足同一性质？"
+        },
+        "verified": false,
+        "prompt_sha": "e449d980b697f11947e36e36455ad7cc8af3568e883e0ac26abd459b886ff41e",
+        "encoder": "Qwen3-Embedding-0.6B-Q8_0:last:1024:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+        "model": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M"
+      }
+    }
+  ]
+}

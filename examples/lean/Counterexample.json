@@ -1,0 +1,42 @@
+{
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)\n",
+      "timeout_s": 2
+    },
+    {
+      "command": "lean Certificate.lean",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "'qtNotIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "timeout_s": 10
+    }
+  ],
+  "dependencies": {
+    "qtNotIdentity": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "scope": "用 x = 2 作反例，检验两式是否并非对所有有理数相等。",
+  "source": "def qtLeft (_x : Rat) : Rat := (((_x + (1 : Rat)) ^ 3) - (_x ^ 3))\ndef qtRight (_x : Rat) : Rat := (((6 : Rat) * _x) + (1 : Rat))\n\ntheorem qtNotIdentity : ¬ (∀ x : Rat, qtLeft x = qtRight x) := by\n  intro h\n  have bad : qtLeft ((2 : Rat) / 1) ≠ qtRight ((2 : Rat) / 1) := by decide +kernel\n  exact bad (h ((2 : Rat) / 1))\n#print axioms qtNotIdentity\n\n",
+  "source_sha256": "d229135509132535b27f1cb601ecc3bca07c941bbf5de53155b24f50a3f7d467",
+  "statements": {
+    "qtNotIdentity": "theorem qtNotIdentity : ¬ (∀ x : Rat, qtLeft x = qtRight x)"
+  },
+  "status": "checked",
+  "version": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "witnesses": [
+    {
+      "x": "2"
+    }
+  ]
+}

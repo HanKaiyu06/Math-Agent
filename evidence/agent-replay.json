@@ -1,0 +1,75 @@
+[
+  {
+    "example": "Pair",
+    "input": {
+      "limit": 10000,
+      "cross": 1500,
+      "route": "prefix",
+      "cap": 3
+    },
+    "selected_index": 4,
+    "attempts": 5,
+    "backend": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M",
+    "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "status": "checked",
+    "sha256": "19c999eabff57f781d6d3ed211ced1e226a6d485c800810294cafe682312f6d2",
+    "replay_command": "lean Trial-01-Agent.lean",
+    "replay_exit_code": 0,
+    "replay_stdout": "'agentGoal' does not depend on any axioms\n",
+    "replay_stderr": ""
+  },
+  {
+    "example": "Square",
+    "input": {
+      "left": "(x+1)^2",
+      "right": "x^2+2*x+1",
+      "points": ""
+    },
+    "selected_index": 0,
+    "attempts": 4,
+    "backend": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M",
+    "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "status": "checked",
+    "sha256": "2220b266a458cec6524178b1ef71d2dd09137081cfd9ced6e9c14d9cbb1f8037",
+    "replay_command": "lean Trial-01-Agent.lean",
+    "replay_exit_code": 0,
+    "replay_stdout": "'agentGoal' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "replay_stderr": ""
+  },
+  {
+    "example": "Counterexample",
+    "input": {
+      "left": "(x+1)^3-x^3",
+      "right": "6*x+1",
+      "points": "0 1 2"
+    },
+    "selected_index": 0,
+    "attempts": 3,
+    "backend": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M",
+    "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "status": "checked",
+    "sha256": "e1deb556c97bfb13f35d92f9c448ecda91025dbfe797c2245f721bd1077e2bb5",
+    "replay_command": "lean Trial-01-Agent.lean",
+    "replay_exit_code": 0,
+    "replay_stdout": "'agentGoal' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "replay_stderr": ""
+  },
+  {
+    "example": "Samples",
+    "input": {
+      "left": "x^2",
+      "right": "x",
+      "points": "0 1"
+    },
+    "selected_index": 0,
+    "attempts": 1,
+    "backend": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M",
+    "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "status": "checked",
+    "sha256": "a811b57b9b7dff4778793b9112e9ccafada50f7733ccd7254c01f791e34bd7ad",
+    "replay_command": "lean Trial-01-Agent.lean",
+    "replay_exit_code": 0,
+    "replay_stdout": "'agentGoal' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "replay_stderr": ""
+  }
+]

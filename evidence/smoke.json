@@ -1,0 +1,44 @@
+{
+  "status": "checked",
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "timeout_s": 2,
+      "stdout": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": "lean Examples.lean",
+      "exit_code": 0,
+      "timeout_s": 5,
+      "stdout": "'qtThird' does not depend on any axioms\n'qtSquare' does not depend on any axioms\n'qtCube' does not depend on any axioms\n",
+      "stderr": ""
+    }
+  ],
+  "version": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "statements": {
+    "qtThird": "theorem qtThird : (77 : Nat) % 7 = 0 ∧ (1217 : Nat) % 7 ≠ 0",
+    "qtSquare": "theorem qtSquare : 1 + (8 : Nat) * (8 + 2) = (8 + 1) ^ 2",
+    "qtCube": "theorem qtCube : ((2 : Nat) + 1) ^ 3 - 2 ^ 3 = 19 ∧ 6 * (2 : Nat) + 1 = 13"
+  },
+  "source_sha256": "bc2eb03bf6f6a0693d200cc2afe1a2ad98377f161e6a4d3e10f5d4ae65bd5357",
+  "dependencies": {
+    "qtThird": {
+      "standard": [],
+      "sorryAx": [],
+      "custom_or_unknown": []
+    },
+    "qtSquare": {
+      "standard": [],
+      "sorryAx": [],
+      "custom_or_unknown": []
+    },
+    "qtCube": {
+      "standard": [],
+      "sorryAx": [],
+      "custom_or_unknown": []
+    }
+  },
+  "scope": "仅限三个固定小例，不证明 #850，也不验证用户输入。"
+}

@@ -1,0 +1,5 @@
+Automatic example fibers 类比
+Prior failure label 原因未明
+Before restart {'total': 2, 'counts': {'failure': 1, 'progress': 1}, 'sessions': 0, 'vectors': 13, 'pending': 0}
+After restart {'total': 2, 'counts': {'failure': 1, 'progress': 1}, 'sessions': 0, 'vectors': 13, 'pending': 0}
+REAL_ALIGNMENT_HTTP_OK

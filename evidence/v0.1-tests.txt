@@ -1,0 +1,198 @@
+QTrail 0.1.0 | cwd = QTrail/ | UTF-8 | no API key | stdout + stderr
+Preparation: mkdir examples
+
+$ python3 -B -S -c 'import platform, sys; print(sys.version); print(platform.system(), platform.machine())'
+3.13.3 (v3.13.3:6280bb54784, Apr  8 2025, 10:47:54) [Clang 15.0.0 (clang-1500.3.9.4)]
+Darwin arm64
+[exit 0, expected 0]
+
+$ python3 -B -S -m unittest discover -s tests -v
+test_bad_language (test_algebra.Algebra.test_bad_language) ... ok
+test_binomial_coefficients_and_horner (test_algebra.Algebra.test_binomial_coefficients_and_horner) ... ok
+test_bounded_json (test_algebra.Algebra.test_bounded_json) ... ok
+test_finite_check_never_promotes (test_algebra.Algebra.test_finite_check_never_promotes) ... ok
+test_first_counterexample_exact (test_algebra.Algebra.test_first_counterexample_exact) ... ok
+test_fraction_no_rounding (test_algebra.Algebra.test_fraction_no_rounding) ... ok
+test_identity_and_mismatch (test_algebra.Algebra.test_identity_and_mismatch) ... ok
+test_points_and_tool_whitelist (test_algebra.Algebra.test_points_and_tool_whitelist) ... ok
+test_precedence_and_simplification (test_algebra.Algebra.test_precedence_and_simplification) ... ok
+test_resource_bounds (test_algebra.Algebra.test_resource_bounds) ... ok
+test_all_prior_indices_in_a_bucket_synthetic_data (test_erdos850.PositiveIntegers.test_all_prior_indices_in_a_bucket_synthetic_data) ... ok
+test_case_notes_and_links (test_erdos850.PositiveIntegers.test_case_notes_and_links) ... ok
+test_cross_check_fails_closed_even_with_no_triple_hits (test_erdos850.PositiveIntegers.test_cross_check_fails_closed_even_with_no_triple_hits) ... ok
+test_known_two_term_example (test_erdos850.PositiveIntegers.test_known_two_term_example) ... ok
+test_radical_and_multiplicities (test_erdos850.PositiveIntegers.test_radical_and_multiplicities) ... ok
+test_reject_illegal_or_oversized_inputs (test_erdos850.PositiveIntegers.test_reject_illegal_or_oversized_inputs) ... ok
+test_replay_and_proof_boundaries (test_erdos850.PositiveIntegers.test_replay_and_proof_boundaries) ... ok
+test_search_maximum_and_independent_method (test_erdos850.PositiveIntegers.test_search_maximum_and_independent_method) ... ok
+test_upper_endpoint_and_last_two_terms (test_erdos850.PositiveIntegers.test_upper_endpoint_and_last_two_terms) ... ok
+test_all_offline_commands_skip_transport_even_with_a_key (test_responses.TransportTests.test_all_offline_commands_skip_transport_even_with_a_key) ... ok
+test_failure_on_second_call_preserves_first_checkpoint (test_responses.TransportTests.test_failure_on_second_call_preserves_first_checkpoint) ... ok
+test_http_error_no_redirect_or_body (test_responses.TransportTests.test_http_error_no_redirect_or_body) ... ok
+test_https_structure_and_pending_eof (test_responses.TransportTests.test_https_structure_and_pending_eof) ... ok
+test_input_cannot_contain_key_or_exceed_caps (test_responses.TransportTests.test_input_cannot_contain_key_or_exceed_caps) ... ok
+test_malicious_model_cannot_forge_or_echo_credentials (test_responses.TransportTests.test_malicious_model_cannot_forge_or_echo_credentials) ... ok
+test_missing_key_before_network_or_directory (test_responses.TransportTests.test_missing_key_before_network_or_directory) ... ok
+test_network_error_redacted_no_retry (test_responses.TransportTests.test_network_error_redacted_no_retry) ... ok
+test_no_feedback_no_more_calls (test_responses.TransportTests.test_no_feedback_no_more_calls) ... ok
+test_oversized_response_rejected (test_responses.TransportTests.test_oversized_response_rejected) ... ok
+test_refusal_incomplete_and_duplicate_json (test_responses.TransportTests.test_refusal_incomplete_and_duplicate_json) ... ok
+test_reject_oversized_or_secret_feedback (test_responses.TransportTests.test_reject_oversized_or_secret_feedback) ... ok
+test_two_rounds_with_human_feedback_and_config (test_responses.TransportTests.test_two_rounds_with_human_feedback_and_config) ... ok
+test_cli_negative_rational (test_study.Archives.test_cli_negative_rational) ... ok
+test_demo_replay_and_wikilinks (test_study.Archives.test_demo_replay_and_wikilinks) ... ok
+test_existing_output_not_overwritten (test_study.Archives.test_existing_output_not_overwritten) ... ok
+test_model_text_cannot_create_links_or_break_fence (test_study.Archives.test_model_text_cannot_create_links_or_break_fence) ... ok
+test_new_snapshot_preserves_previous (test_study.Archives.test_new_snapshot_preserves_previous) ... ok
+test_tampered_result_and_illegal_proof_state_rejected (test_study.Archives.test_tampered_result_and_illegal_proof_state_rejected) ... ok
+test_hard_cap_even_if_human_always_requests_more (test_study.ReviewLoop.test_hard_cap_even_if_human_always_requests_more) ... ok
+test_live_context_and_approval_order (test_study.ReviewLoop.test_live_context_and_approval_order) ... ok
+test_malformed_or_forged_action_fails_closed (test_study.ReviewLoop.test_malformed_or_forged_action_fails_closed) ... ok
+test_no_review_no_second_request (test_study.ReviewLoop.test_no_review_no_second_request) ... ok
+test_nonproof_and_separate_human_report (test_study.ReviewLoop.test_nonproof_and_separate_human_report) ... ok
+test_out_of_range_never_calls_model (test_study.ReviewLoop.test_out_of_range_never_calls_model) ... ok
+test_previous_work_saved_on_model_failure (test_study.ReviewLoop.test_previous_work_saved_on_model_failure) ... ok
+test_prioritizes_bytes_and_model_id (test_study.ReviewLoop.test_prioritizes_bytes_and_model_id) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.188s
+
+OK
+[exit 0, expected 0]
+
+$ python3 -B -S -m qtrail erdos850 --limit 10000 --cross 1500 --out examples/erdos850
+R01  Erdős #850  [finite_search]  待人工审查
+主搜索　1 ≤ m < n ≤ 10000，覆盖 49995000 对，计算整数 1 至 10002 的根数。
+按前两项分桶排除不可能的配对。覆盖数包含被排除者，并非实际逐对比较次数。
+两项命中 6 对（含可能的三项命中）　(2, 8)、(6, 48)、(14, 224)、(30, 960)、(75, 1215)、(62, 3968)
+三项命中 0 对　无
+
+独立复核　1 ≤ m < n ≤ 1500，直接比较 1124250 对。
+逐项核对 1 至 1502 的根数，另核对两项及三项命中清单，均一致。
+复核两项清单　(2, 8)、(6, 48)、(14, 224)、(30, 960)、(75, 1215)
+复核三项清单　无
+
+主搜索未覆盖 n ≥ 10001，独立复核未覆盖 n ≥ 1501。负数和零不在程序定义域。
+仅为有限计算记录。没有排除区间外的情形，不能据此宣称 #850 已解决。
+自动证明状态为 none，形式化证明未实现。
+研究地图　examples/erdos850/Index.md
+[exit 0, expected 0]
+
+$ python3 -B -S -m qtrail replay examples/erdos850
+离线重算一致，共 1 轮。仅核对计算与记录结构，未认证作者或证明。
+R01  Erdős #850  [finite_search]  待人工审查
+主搜索　1 ≤ m < n ≤ 10000，覆盖 49995000 对，计算整数 1 至 10002 的根数。
+按前两项分桶排除不可能的配对。覆盖数包含被排除者，并非实际逐对比较次数。
+两项命中 6 对（含可能的三项命中）　(2, 8)、(6, 48)、(14, 224)、(30, 960)、(75, 1215)、(62, 3968)
+三项命中 0 对　无
+
+独立复核　1 ≤ m < n ≤ 1500，直接比较 1124250 对。
+逐项核对 1 至 1502 的根数，另核对两项及三项命中清单，均一致。
+复核两项清单　(2, 8)、(6, 48)、(14, 224)、(30, 960)、(75, 1215)
+复核三项清单　无
+
+主搜索未覆盖 n ≥ 10001，独立复核未覆盖 n ≥ 1501。负数和零不在程序定义域。
+仅为有限计算记录。没有排除区间外的情形，不能据此宣称 #850 已解决。
+自动证明状态为 none，形式化证明未实现。
+[exit 0, expected 0]
+
+$ python3 -B -S -c 'from qtrail.erdos850 import prime_factors, rad, compare; print("rad(1) =", rad(1)); print([(k, sorted(prime_factors(k)), rad(k)) for k in (75,76,77,1215,1216,1217)]); print(compare(75,1215))'
+rad(1) = 1
+[(75, [3, 5], 15), (76, [2, 19], 38), (77, [7, 11], 77), (1215, [3, 5], 15), (1216, [2, 19], 38), (1217, [1217], 1217)]
+{'m': 75, 'n': 1215, 'left': [15, 38, 77], 'right': [15, 38, 1217], 'match_by_offset': [True, True, False]}
+[exit 0, expected 0]
+
+$ python3 -B -S -m qtrail demo --out examples/polynomials
+R01  (x+1)^3-x^3 = 6*x+1  [finite_match]  待人工审查
+R02  (x+1)^3-x^3 = 6*x+1  [counterexample]  待人工审查
+找到表达式反例
+
+| x | 左值 | 右值 | 相等 |
+|---:|---:|---:|:---:|
+| 0 | 1 | 1 | 是 |
+| 1 | 7 | 7 | 是 |
+| 2 | 19 | 13 | 否 |
+
+首个不符点 x = 2，左值 19，右值 13。
+R03  (x+1)^3-x^3 = 3*x^2+3*x+1  [coefficient_match]  待人工审查
+自动证明状态为 none，形式化证明未实现。
+研究地图　examples/polynomials/Index.md
+[exit 0, expected 0]
+
+$ python3 -B -S -m qtrail replay examples/polynomials
+离线重算一致，共 3 轮。仅核对计算与记录结构，未认证作者或证明。
+R01  (x+1)^3-x^3 = 6*x+1  [finite_match]  待人工审查
+R02  (x+1)^3-x^3 = 6*x+1  [counterexample]  待人工审查
+找到表达式反例
+
+| x | 左值 | 右值 | 相等 |
+|---:|---:|---:|:---:|
+| 0 | 1 | 1 | 是 |
+| 1 | 7 | 7 | 是 |
+| 2 | 19 | 13 | 否 |
+
+首个不符点 x = 2，左值 19，右值 13。
+R03  (x+1)^3-x^3 = 3*x^2+3*x+1  [coefficient_match]  待人工审查
+自动证明状态为 none，形式化证明未实现。
+[exit 0, expected 0]
+
+$ python3 -B -S -m qtrail check --lhs=-x --rhs=0-x --points -1/2 0 1/2 --out ../fraction-regression
+R01  -x = 0-x  [finite_match]  待人工审查
+仅所列样本吻合
+
+| x | 左值 | 右值 | 相等 |
+|---:|---:|---:|:---:|
+| -1/2 | 1/2 | 1/2 | 是 |
+| 0 | 0 | 0 | 是 |
+| 1/2 | -1/2 | -1/2 | 是 |
+自动证明状态为 none，形式化证明未实现。
+研究地图　../fraction-regression/Index.md
+[exit 0, expected 0]
+
+$ python3 -B -S -m qtrail review examples/erdos850 --round 1 --reviewer offline-test --decision keep --note "测试快照，不代表人工验收。" --out ../review-regression
+R01  Erdős #850  [finite_search]  人工保留候选
+主搜索　1 ≤ m < n ≤ 10000，覆盖 49995000 对，计算整数 1 至 10002 的根数。
+按前两项分桶排除不可能的配对。覆盖数包含被排除者，并非实际逐对比较次数。
+两项命中 6 对（含可能的三项命中）　(2, 8)、(6, 48)、(14, 224)、(30, 960)、(75, 1215)、(62, 3968)
+三项命中 0 对　无
+
+独立复核　1 ≤ m < n ≤ 1500，直接比较 1124250 对。
+逐项核对 1 至 1502 的根数，另核对两项及三项命中清单，均一致。
+复核两项清单　(2, 8)、(6, 48)、(14, 224)、(30, 960)、(75, 1215)
+复核三项清单　无
+
+主搜索未覆盖 n ≥ 10001，独立复核未覆盖 n ≥ 1501。负数和零不在程序定义域。
+仅为有限计算记录。没有排除区间外的情形，不能据此宣称 #850 已解决。
+自动证明状态为 none，形式化证明未实现。
+研究地图　../review-regression/Index.md
+[exit 0, expected 0]
+
+$ python3 -B -S -m qtrail replay ../review-regression
+离线重算一致，共 1 轮。仅核对计算与记录结构，未认证作者或证明。
+R01  Erdős #850  [finite_search]  人工保留候选
+主搜索　1 ≤ m < n ≤ 10000，覆盖 49995000 对，计算整数 1 至 10002 的根数。
+按前两项分桶排除不可能的配对。覆盖数包含被排除者，并非实际逐对比较次数。
+两项命中 6 对（含可能的三项命中）　(2, 8)、(6, 48)、(14, 224)、(30, 960)、(75, 1215)、(62, 3968)
+三项命中 0 对　无
+
+独立复核　1 ≤ m < n ≤ 1500，直接比较 1124250 对。
+逐项核对 1 至 1502 的根数，另核对两项及三项命中清单，均一致。
+复核两项清单　(2, 8)、(6, 48)、(14, 224)、(30, 960)、(75, 1215)
+复核三项清单　无
+
+主搜索未覆盖 n ≥ 10001，独立复核未覆盖 n ≥ 1501。负数和零不在程序定义域。
+仅为有限计算记录。没有排除区间外的情形，不能据此宣称 #850 已解决。
+自动证明状态为 none，形式化证明未实现。
+[exit 0, expected 0]
+
+$ python3 -B -S -m qtrail erdos850 --limit 10001 --cross 100 --out ../invalid
+错误　需要界内正整数，N 为 2..10000，复核上限为 2..min(N,1500)，单个数上限 10002
+[exit 2, expected 2]
+
+$ python3 -B -S -m qtrail check --lhs "1/0" --rhs "0" --out ../invalid
+错误　除数必须化为非零有理常数
+[exit 2, expected 2]
+
+$ python3 -B -S -m qtrail ask "missing key test" --out ../missing-key
+错误　未设置 OPENAI_API_KEY，未发起模型请求
+[exit 2, expected 2]

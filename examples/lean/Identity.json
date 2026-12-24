@@ -1,0 +1,38 @@
+{
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)\n",
+      "timeout_s": 2
+    },
+    {
+      "command": "lean Certificate.lean",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "'qtIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "timeout_s": 10
+    }
+  ],
+  "dependencies": {
+    "qtIdentity": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "scope": "检验原式在所有有理数上是否相等。自动证明失败时，等式的真假仍需另行判断。",
+  "source": "def qtLeft (_x : Rat) : Rat := ((_x + (1 : Rat)) ^ 2)\ndef qtRight (_x : Rat) : Rat := (((_x ^ 2) + ((2 : Rat) * _x)) + (1 : Rat))\n\ntheorem qtIdentity : ∀ x : Rat, qtLeft x = qtRight x := by\n  intro x\n  unfold qtLeft qtRight\n  grind\n#print axioms qtIdentity\n\n",
+  "source_sha256": "0a063d3f19daaa7cf60a5ed5bd4b52b4d6e2c38bac1f7faccea3ff413d599957",
+  "statements": {
+    "qtIdentity": "theorem qtIdentity : ∀ x : Rat, qtLeft x = qtRight x"
+  },
+  "status": "checked",
+  "version": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "witnesses": []
+}

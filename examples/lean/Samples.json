@@ -1,0 +1,48 @@
+{
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)\n",
+      "timeout_s": 2
+    },
+    {
+      "command": "lean Certificate.lean",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "'qtPoint1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'qtPoint2' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "timeout_s": 10
+    }
+  ],
+  "dependencies": {
+    "qtPoint1": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "qtPoint2": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "scope": "仅验证指定的 2 个有理点，不推断恒等式。",
+  "source": "def qtLeft (_x : Rat) : Rat := (_x ^ 2)\ndef qtRight (_x : Rat) : Rat := _x\n\ntheorem qtPoint1 : qtLeft ((0 : Rat) / 1) = qtRight ((0 : Rat) / 1) := by\n  decide +kernel\n#print axioms qtPoint1\n\ntheorem qtPoint2 : qtLeft ((1 : Rat) / 1) = qtRight ((1 : Rat) / 1) := by\n  decide +kernel\n#print axioms qtPoint2\n\n",
+  "source_sha256": "51c200a9a30b1124093cfc0d5f2c4612428ee0bf360e447660e972148c6af747",
+  "statements": {
+    "qtPoint1": "theorem qtPoint1 : qtLeft ((0 : Rat) / 1) = qtRight ((0 : Rat) / 1)",
+    "qtPoint2": "theorem qtPoint2 : qtLeft ((1 : Rat) / 1) = qtRight ((1 : Rat) / 1)"
+  },
+  "status": "checked",
+  "version": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "witnesses": []
+}

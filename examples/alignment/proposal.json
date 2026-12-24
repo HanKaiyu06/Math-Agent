@@ -1,0 +1,36 @@
+{
+  "input_id":"19c425424499b7b1",
+  "native":{
+    "objects":["连续函数 f,g:X→Y","子集 S⊆X"],
+    "given":["函数在 S 上相等"],
+    "goal":"证明 f=g",
+    "last_checked":null,
+    "sources":["题面。共同定义域和陪域是为比较两个函数所作的解释，待核对。"]
+  },
+  "bottleneck":{
+    "known":"S 包含于两映射的相等点集 E",
+    "missing":"缺少从 S 上的一致性推出 E=X 的依据",
+    "relation":"S⊆E 能否推出 X⊆E",
+    "mapping":["E={x∈X | f(x)=g(x)}"],
+    "lost_constraints":["题面未说明 S 是否稠密、陪域是否 Hausdorff"]
+  },
+  "views":[{
+    "language":"拓扑",
+    "translation":"若 E 闭且 S 稠密，则 X=闭包(S)⊆E。",
+    "status":"Conditional",
+    "direction":"Sufficient",
+    "requires":["连续映射","共同的 Hausdorff 陪域","子集 S 稠密"],
+    "missing":["Hausdorff 条件","稠密性"],
+    "back_map":"利用 (f,g) 对闭对角线的原像得到 E 闭。",
+    "risk":"缺少额外条件时，S 上一致未必决定整体。"
+  }],
+  "failure_note":{"kind":null,"evidence":null,"scope":null,"retry_if":null},
+  "embedding":{
+    "gap":"已知两个映射在一部分输入上一致，缺少迫使一致性扩张到整个定义域的条件。",
+    "structure":"比较两个连续映射，已知它们的相等点集包含给定子集，目标是该相等点集等于整个定义域。",
+    "failure":null
+  },
+  "transfer":[],
+  "next_check":{"action":"检验实数上 S={0}、f(x)=0、g(x)=x 的情形。","expected_evidence":"检查仅有连续性是否足够。"},
+  "verified":false
+}

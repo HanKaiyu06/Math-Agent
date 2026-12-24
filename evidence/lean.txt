@@ -1,0 +1,20 @@
+
+$ python3 -B -S -m qtrail.leancheck
+{
+  "status": "missing",
+  "commands": [],
+  "version": null,
+  "statements": {
+    "qtThird": "theorem qtThird : (77 : Nat) % 7 = 0 ∧ (1217 : Nat) % 7 ≠ 0",
+    "qtSquare": "theorem qtSquare : 1 + (8 : Nat) * (8 + 2) = (8 + 1) ^ 2",
+    "qtCube": "theorem qtCube : ((2 : Nat) + 1) ^ 3 - 2 ^ 3 = 19 ∧ 6 * (2 : Nat) + 1 = 13"
+  },
+  "source_sha256": "bc2eb03bf6f6a0693d200cc2afe1a2ad98377f161e6a4d3e10f5d4ae65bd5357",
+  "dependencies": {
+    "qtThird": null,
+    "qtSquare": null,
+    "qtCube": null
+  },
+  "scope": "仅限三个固定小例，不证明 #850，也不验证用户输入。"
+}
+[exit 0, expected 0]

@@ -1,0 +1,119 @@
+{
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)\n",
+      "timeout_s": 2
+    },
+    {
+      "command": "lean Certificate.lean",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "'qtPair1' does not depend on any axioms\n'qtPair2' does not depend on any axioms\n'qtPair3' does not depend on any axioms\n'qtPair4' does not depend on any axioms\n'qtPair5' does not depend on any axioms\n'qtPair6' does not depend on any axioms\n",
+      "timeout_s": 10
+    }
+  ],
+  "dependencies": {
+    "qtPair1": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": []
+    },
+    "qtPair2": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": []
+    },
+    "qtPair3": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": []
+    },
+    "qtPair4": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": []
+    },
+    "qtPair5": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": []
+    },
+    "qtPair6": {
+      "custom_or_unknown": [],
+      "sorryAx": [],
+      "standard": []
+    }
+  },
+  "scope": "本轮有 6 对不符记录，为其中 6 对生成逐对排除证明。每对只需找到一个素数，在同一位置整除一侧、却不整除另一侧。验证范围仅限所列数对，不涵盖搜索完整性、路线推理或 #850 的一般结论。",
+  "source": "abbrev QtPrime (p : Nat) : Prop :=\n  2 ≤ p ∧ ∀ d : Fin p, 2 ≤ d.val → p % d.val ≠ 0\n\ndef SameThree (m n : Nat) : Prop :=\n  ∀ i : Nat, i < 3 → ∀ p : Nat, QtPrime p → ((m+i)%p = 0 ↔ (n+i)%p = 0)\n\ntheorem excludesPair (m n i p : Nat) (hi : i < 3) (hp : QtPrime p)\n    (hd : ¬ ((m+i)%p = 0 ↔ (n+i)%p = 0)) : ¬ SameThree m n := by\n  intro h\n  exact hd (h i hi p hp)\n\ntheorem qtPair1 : ¬ SameThree 2 8 := by\n  exact excludesPair 2 8 2 5 (by decide) (by decide) (by decide)\n#print axioms qtPair1\n\ntheorem qtPair2 : ¬ SameThree 6 48 := by\n  exact excludesPair 6 48 2 5 (by decide) (by decide) (by decide)\n#print axioms qtPair2\n\ntheorem qtPair3 : ¬ SameThree 14 224 := by\n  exact excludesPair 14 224 2 113 (by decide) (by decide) (by decide)\n#print axioms qtPair3\n\ntheorem qtPair4 : ¬ SameThree 30 960 := by\n  exact excludesPair 30 960 2 13 (by decide) (by decide) (by decide)\n#print axioms qtPair4\n\ntheorem qtPair5 : ¬ SameThree 75 1215 := by\n  exact excludesPair 75 1215 2 7 (by decide) (by decide) (by decide)\n#print axioms qtPair5\n\ntheorem qtPair6 : ¬ SameThree 62 3968 := by\n  exact excludesPair 62 3968 2 5 (by decide) (by decide) (by decide)\n#print axioms qtPair6\n\n",
+  "source_sha256": "a4497b260eeca452064fceb17a0d7fa9ff45be7e08ec64423a4ee1f8770a4308",
+  "statements": {
+    "qtPair1": "theorem qtPair1 : ¬ SameThree 2 8",
+    "qtPair2": "theorem qtPair2 : ¬ SameThree 6 48",
+    "qtPair3": "theorem qtPair3 : ¬ SameThree 14 224",
+    "qtPair4": "theorem qtPair4 : ¬ SameThree 30 960",
+    "qtPair5": "theorem qtPair5 : ¬ SameThree 75 1215",
+    "qtPair6": "theorem qtPair6 : ¬ SameThree 62 3968"
+  },
+  "status": "checked",
+  "version": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "witnesses": [
+    {
+      "left_remainder": 4,
+      "m": 2,
+      "n": 8,
+      "name": "qtPair1",
+      "offset": 2,
+      "prime": 5,
+      "right_remainder": 0
+    },
+    {
+      "left_remainder": 3,
+      "m": 6,
+      "n": 48,
+      "name": "qtPair2",
+      "offset": 2,
+      "prime": 5,
+      "right_remainder": 0
+    },
+    {
+      "left_remainder": 16,
+      "m": 14,
+      "n": 224,
+      "name": "qtPair3",
+      "offset": 2,
+      "prime": 113,
+      "right_remainder": 0
+    },
+    {
+      "left_remainder": 6,
+      "m": 30,
+      "n": 960,
+      "name": "qtPair4",
+      "offset": 2,
+      "prime": 13,
+      "right_remainder": 0
+    },
+    {
+      "left_remainder": 0,
+      "m": 75,
+      "n": 1215,
+      "name": "qtPair5",
+      "offset": 2,
+      "prime": 7,
+      "right_remainder": 6
+    },
+    {
+      "left_remainder": 4,
+      "m": 62,
+      "n": 3968,
+      "name": "qtPair6",
+      "offset": 2,
+      "prime": 5,
+      "right_remainder": 0
+    }
+  ]
+}
